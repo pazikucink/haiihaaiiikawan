@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perkenalan Lucu</title>
+  <style>
+    body,html{margin:0;padding:0;height:100%;font-family:sans-serif;background:#0f172a;color:#f1f5f9;overflow:hidden}
+    .page{display:none;justify-content:center;align-items:center;height:100%;flex-direction:column;text-align:center;padding:20px}
+    .active{display:flex}
+    /* Page 1 - surat */
+    .envelope{width:200px;height:120px;position:relative;cursor:pointer;perspective:800px}
+    .envelope .flap{position:absolute;width:100%;height:100%;background:#fbbf24;border:2px solid #92400e;transform-origin:top;transition:.6s}
+    .envelope.open .flap{transform:rotateX(180deg)}
+    .envelope .letter{position:absolute;top:0;left:0;width:100%;height:100%;background:#fff8dc;display:flex;justify-content:center;align-items:center;font-weight:bold;font-size:18px;opacity:0;transition:.5s}
+    .envelope.open .letter{opacity:1}
+    /* Page 2 - typing */
+    .typing{border-right:.1em solid #f472b6;white-space:nowrap;overflow:hidden;font-size:20px}
+    /* Page 4 - stars */
+    .star{position:absolute;width:2px;height:80px;background:linear-gradient(transparent,#fff);animation:fall 3s linear infinite}
+    @keyframes fall{to{transform:translateY(100vh) translateX(-20vw);opacity:0}}
+    button{background:#22d3ee;border:none;padding:10px 20px;border-radius:12px;font-weight:bold;margin-top:20px;cursor:pointer;box-shadow:0 4px 15px rgba(34,211,238,.4)}
+    .longtext{max-width:600px;text-align:justify;line-height:1.6;background:rgba(255,255,255,0.1);padding:20px;border-radius:15px}
+  </style>
+</head>
+<body>
+  <!-- Musik -->
+  <audio id="bgmusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Page 1 -->
+  <div class="page active" id="page1">
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+      <div class="letter">📩 Buka Surat</div>
+    </div>
+    <p style="margin-top:20px;color:#facc15">klik untuk buka ✨</p>
+  </div>
+
+  <!-- Page 2 -->
+  <div class="page" id="page2">
+    <h2 class="typing" id="typing"></h2>
+    <button onclick="gotoPage(3)">➡️ Lanjut</button>
+  </div>
+
+  <!-- Page 3 (Surat untuk teman²) -->
+  <div class="page" id="page3">
+    <h2>Surat Terbuka 💌</h2>
+    <div class="longtext">
+      Teman-temanku tersayang,<br><br>
+      Aku cuma mau bilang kalau kalian semua adalah orang-orang hebat yang selalu
+      ngasih warna di hidupku. Setiap ketawa bareng, cerita receh, sampai dukungan kecil
+      yang mungkin keliatan sepele, semuanya berarti banget buat aku. Kebaikan kalian
+      itu sederhana, tapi selalu bikin nyaman dan ngebuat aku merasa gak sendirian.<br><br>
+      Terima kasih sudah mau bertahan jadi teman, meski aku kadang nyebelin atau terlalu
+      banyak bercanda. Semoga kita semua bisa terus saling dukung, saling jagain, dan gak
+      lupa ketawa bareng-bareng. Karena jujur aja, aku beruntung banget bisa punya kalian
+      semua 🫶✨
+    </div>
+    <button onclick="gotoPage(4)">➡️ Lanjut</button>
+  </div>
+
+  <!-- Page 4 -->
+  <div class="page" id="page4">
+    <h2>🌌 Terima Kasih 🌌</h2>
+    <p>Untuk semua teman baikku, kalian luar biasa 🤍</p>
+    <div id="stars"></div>
+    <button onclick="gotoPage(1)">🔄 Ulang Lagi</button>
+  </div>
+
+<script>
+  const pages = document.querySelectorAll('.page');
+  function gotoPage(n){ pages.forEach(p=>p.classList.remove('active')); document.getElementById('page'+n).classList.add('active'); }
+
+  // Envelope open
+  document.getElementById('envelope').addEventListener('click', ()=>{
+    document.getElementById('envelope').classList.add('open');
+    setTimeout(()=>{
+      gotoPage(2);
+      document.getElementById('bgmusic').play();
+      startTyping("cowo baik yg di sia siakan");
+    },800);
+  });
+
+  // typing effect
+  function startTyping(txt){
+    let i=0, speed=80;
+    const el=document.getElementById('typing');
+    el.textContent='';
+    function type(){
+      if(i<txt.length){ el.textContent+=txt.charAt(i); i++; setTimeout(type,speed);}
+    }
+    type();
+  }
+
+  // stars effect page4
+  function createStar(){
+    const star=document.createElement('div');
+    star.className='star';
+    star.style.left=Math.random()*100+'vw';
+    star.style.animationDuration=(2+Math.random()*3)+'s';
+    document.getElementById('stars').appendChild(star);
+    setTimeout(()=>star.remove(),4000);
+  }
+  setInterval(createStar,300);
+</script>
+</body>
+  </html>
